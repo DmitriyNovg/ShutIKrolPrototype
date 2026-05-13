@@ -1,0 +1,93 @@
+﻿<Page x:Class="ShutIKrolPrototype.Views.ReadingListsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Списки книг" Background="#FF1A1A2E">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Переключатели списков -->
+        <Border Background="#FF0F0F1A" CornerRadius="8" Padding="10" Margin="0,0,0,12"
+                BorderBrush="#FF2A2A4A" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="BtnAbandoned" Content="Заброшено" Height="34" Width="110" Margin="3" 
+                        Background="#FF2A2A4A" Foreground="#FFAAAAAA" Click="SwitchList_Click" Tag="1"
+                        BorderThickness="0" FontSize="12"/>
+                <Button x:Name="BtnPlanned" Content="В планах" Height="34" Width="110" Margin="3" 
+                        Background="#FF2A2A4A" Foreground="#FFAAAAAA" Click="SwitchList_Click" Tag="2"
+                        BorderThickness="0" FontSize="12"/>
+                <Button x:Name="BtnReading" Content="Читаю" Height="34" Width="110" Margin="3" 
+                        Background="#FF6C63FF" Foreground="White" Click="SwitchList_Click" Tag="3"
+                        BorderThickness="0" FontSize="12"/>
+                <Button x:Name="BtnRead" Content="Прочитано" Height="34" Width="110" Margin="3" 
+                        Background="#FF2A2A4A" Foreground="#FFAAAAAA" Click="SwitchList_Click" Tag="4"
+                        BorderThickness="0" FontSize="12"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Поиск и фильтры -->
+        <Border Grid.Row="1" Background="#FF0F0F1A" CornerRadius="8" Padding="12" Margin="0,0,0,12"
+                BorderBrush="#FF2A2A4A" BorderThickness="1">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Поиск" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,3"/>
+                    <TextBox x:Name="SearchRL" Width="200" Height="30" Background="#FF1A1A2E" 
+                             Foreground="White" BorderBrush="#FF4A4A6A" TextChanged="SearchRL_TextChanged" 
+                             Padding="8,5" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Сортировка" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="SortRL" Width="140" Height="30" Background="#FF1A1A2E" 
+                              Foreground="Black" BorderBrush="#FF4A4A6A" SelectionChanged="SortRL_SelectionChanged">
+                        <ComboBoxItem Content="По названию" Tag="name" IsSelected="True"/>
+                        <ComboBoxItem Content="* По оценке" Tag="rating"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Жанр" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="GenreRL" Width="150" Height="30" Background="#FF1A1A2E" 
+                              Foreground="Black" BorderBrush="#FF4A4A6A" SelectionChanged="GenreRL_SelectionChanged"/>
+                </StackPanel>
+                <Button x:Name="BtnMove" Content="Переместить книгу" Height="30" Width="150" 
+                        Background="#FF00CC88" Foreground="White" Click="MoveBook_Click" 
+                        BorderThickness="0" FontSize="11" Margin="5,18,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Сетка книг -->
+        <ListBox x:Name="ReadingListBox" Grid.Row="2" Background="Transparent" BorderThickness="0">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Width="200" Height="300" Margin="8" Background="#FF0F0F1A" CornerRadius="10" 
+                            BorderBrush="#FF2A2A4A" BorderThickness="1.5">
+                        <StackPanel>
+                            <Border Height="100" Background="#FF1A1A2E" CornerRadius="10,10,0,0">
+                                <TextBlock Text="" FontSize="35" HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center" Foreground="#FF6C63FF"/>
+                            </Border>
+                            <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="White" 
+                                       TextWrapping="Wrap" Margin="12,10,12,5" FontSize="13" MaxHeight="35"/>
+                            <TextBlock Text="{Binding AuthorName}" Foreground="#FF8888AA" Margin="12,0" FontSize="11"/>
+                            <TextBlock Foreground="Gold" Margin="12,6" FontSize="12">
+                                <Run Text=" "/><Run Text="{Binding AvgRating, StringFormat=N1}"/>
+                            </TextBlock>
+                            <TextBlock Text="{Binding GenresStr}" Foreground="#FF6C63FF" Margin="12,0" 
+                                       FontSize="10" TextWrapping="Wrap"/>
+                            <Button Content="Открыть" Height="26" Margin="12,8,12,0" FontSize="11"
+                                    Click="OpenBookRL_Click" Tag="{Binding BookId}" 
+                                    Background="#FF6C63FF" Foreground="White" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Page>

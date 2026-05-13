@@ -1,0 +1,41 @@
+﻿<Page x:Class="ShutIKrolPrototype.Views.AddEditBookPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Книга" Background="#FF1A1A2E">
+    <Grid Margin="20">
+        <Border Background="#FF0F0F1A" CornerRadius="12" Padding="30" MaxWidth="600"
+                BorderBrush="#FF2A2A4A" BorderThickness="1">
+            <StackPanel>
+                <TextBlock x:Name="PageTitle" Text="Добавить новую книгу" FontSize="22" FontWeight="Bold" 
+                           Foreground="White" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Название книги" Foreground="#FFAAAAAA" FontSize="12" Margin="0,0,0,5"/>
+                <TextBox x:Name="TitleBox" Height="36" Background="#FF1A1A2E" Foreground="White" 
+                         BorderBrush="#FF4A4A6A" FontSize="14" Padding="10,8" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Описание" Foreground="#FFAAAAAA" FontSize="12" Margin="0,0,0,5"/>
+                <TextBox x:Name="DescBox" Height="80" Background="#FF1A1A2E" Foreground="White" 
+                         BorderBrush="#FF4A4A6A" TextWrapping="Wrap" FontSize="13" Padding="10" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Текст книги" Foreground="#FFAAAAAA" FontSize="12" Margin="0,0,0,5"/>
+                <TextBox x:Name="TextContentBox" Height="180" Background="#FF1A1A2E" Foreground="White" 
+                         BorderBrush="#FF4A4A6A" TextWrapping="Wrap" FontSize="13" Padding="10"
+                         VerticalScrollBarVisibility="Auto" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Жанры (выберите несколько)" Foreground="#FFAAAAAA" FontSize="12" Margin="0,0,0,5"/>
+                <ListBox x:Name="GenresCheckList" Height="130" Background="#FF1A1A2E" Foreground="White" 
+                         BorderBrush="#FF4A4A6A" SelectionMode="Multiple" FontSize="13" Margin="0,0,0,20"/>
+
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Сохранить" Height="38" Width="130" Background="#FF00CC88" 
+                            Foreground="White" Click="SaveBook_Click" Margin="0,0,10,0" 
+                            BorderThickness="0" FontSize="14" FontWeight="Bold"/>
+                    <Button Content="↩ Назад" Height="38" Width="100" Background="#FF2A2A4A" 
+                            Foreground="White" Click="Back_Click" BorderThickness="0" FontSize="13"/>
+                </StackPanel>
+
+                <TextBlock x:Name="StatusText" Foreground="#FF00CC88" Margin="0,15,0,0" FontSize="13"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

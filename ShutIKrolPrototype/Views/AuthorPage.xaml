@@ -1,0 +1,58 @@
+﻿<Page x:Class="ShutIKrolPrototype.Views.AuthorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Страница автора" Background="#FF1A1A2E">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#FF0F0F1A" CornerRadius="10" Padding="20" Margin="0,0,0,12"
+                BorderBrush="#FF2A2A4A" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Панель автора" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,0,0,15"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="+ Новая книга" Height="36" Width="150" Background="#FF00CC88" 
+                            Foreground="White" Click="BtnAddBook_Click" Margin="0,0,10,0" 
+                            BorderThickness="0" FontSize="13" FontWeight="Bold"/>
+                    <Button Content="Обновить список" Height="36" Width="150" Background="#FF2A2A4A" 
+                            Foreground="White" Click="BtnRefresh_Click" BorderThickness="0" FontSize="13"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ListBox x:Name="AuthorBooksList" Grid.Row="2" Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#FF0F0F1A" CornerRadius="8" Padding="15" Margin="0,0,0,8"
+                            BorderBrush="#FF2A2A4A" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="White" FontSize="15"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Статус: " Foreground="#FFAAAAAA" FontSize="12"/>
+                                    <TextBlock Text="{Binding StatusText}" FontWeight="Bold" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding GenresStr}" Foreground="#FF6C63FF" FontSize="11" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Ред." ToolTip="Редактировать" Width="65" Height="32" 
+                                        Click="EditBook_Click" Tag="{Binding BookId}" 
+                                        Background="#FF6C63FF" Foreground="White" BorderThickness="0" Margin="3"/>
+                                <Button Content="!Оспорить!" ToolTip="Оспорить заморозку" Width="75" Height="32" 
+                                        Click="AppealBookFreeze_Click" Tag="{Binding BookId}" 
+                                        Background="#FF660000" Foreground="White" BorderThickness="0" Margin="3"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Page>

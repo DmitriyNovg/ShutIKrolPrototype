@@ -1,0 +1,58 @@
+﻿<Window x:Class="ShutIKrolPrototype.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читай, Пиши и не спиши" Height="850" Width="1300"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing"
+        Background="#FF1A1A2E">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="60"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#FF0F0F1A" BorderBrush="#FF2A2A4A" BorderThickness="0,0,1,0">
+            <StackPanel>
+                <TextBlock Text="📖" FontSize="24" HorizontalAlignment="Center" Margin="0,15,0,20" 
+                           Foreground="#FF6C63FF"/>
+
+                <Button x:Name="BtnCatalog" ToolTip="Каталог книг" Height="50" Margin="4"
+                        Click="BtnCatalog_Click" Background="Transparent" BorderThickness="0">
+                    <TextBlock Text="📚" FontSize="24" HorizontalAlignment="Center" Foreground="White"/>
+                </Button>
+
+                <Button x:Name="BtnLists" ToolTip="Списки книг" Height="50" Margin="4"
+                        Click="BtnLists_Click" Background="Transparent" BorderThickness="0">
+                    <TextBlock Text="📋" FontSize="24" HorizontalAlignment="Center" Foreground="White"/>
+                </Button>
+
+                <Button x:Name="BtnAdmin" ToolTip="Администрирование" Height="50" Margin="4"
+                        Click="BtnAdmin_Click" Background="Transparent" BorderThickness="0"
+                        Visibility="Collapsed">
+                    <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center" Foreground="Gold"/>
+                </Button>
+
+                <Button x:Name="BtnAuthor" ToolTip="Страница автора" Height="50" Margin="4"
+                        Click="BtnAuthor_Click" Background="Transparent" BorderThickness="0"
+                        Visibility="Collapsed">
+                    <TextBlock Text="" FontSize="24" HorizontalAlignment="Center" Foreground="#FF00CC88"/>
+                </Button>
+
+                <Button x:Name="BtnFrozenWarn" ToolTip="⚠ Заморозка!" Height="50" Margin="4"
+                        Click="BtnFrozenWarn_Click" Background="#FF440000" BorderThickness="0"
+                        Visibility="Collapsed">
+                    <TextBlock Text="!" FontSize="24" HorizontalAlignment="Center" Foreground="Red"/>
+                </Button>
+
+                <Button x:Name="BtnProfile" ToolTip="Профиль" Height="50" Margin="4"
+                        Click="BtnProfile_Click" Background="Transparent" BorderThickness="0"
+                        VerticalAlignment="Bottom">
+                    <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center" Foreground="White"/>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Контент -->
+        <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
